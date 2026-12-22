@@ -1,0 +1,699 @@
+{
+	"compiler": {
+		"version": "0.8.20+commit.a1b79de6"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [],
+				"stateMutability": "nonpayable",
+				"type": "constructor"
+			},
+			{
+				"inputs": [],
+				"name": "AccesNonAutorise",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "ActeurNonVerifie",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "AdresseInvalide",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "ChaineInvalide",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "DejaAutorise",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "DocumentsImmuables",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "DossierDejaCree",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "DossierInexistant",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "DossierNonSupprimable",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "LimiteAutorisations",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "NonAdmin",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "NonAdminEnAttente",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "PasAutorise",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "RoleInvalide",
+				"type": "error"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "patient",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "professionnel",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "enum MedSecure_Securise.Role",
+						"name": "role",
+						"type": "uint8"
+					}
+				],
+				"name": "AccesAccorde",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "patient",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "professionnel",
+						"type": "address"
+					}
+				],
+				"name": "AccesRetire",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "compte",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "string",
+						"name": "nom",
+						"type": "string"
+					},
+					{
+						"indexed": false,
+						"internalType": "enum MedSecure_Securise.Role",
+						"name": "role",
+						"type": "uint8"
+					}
+				],
+				"name": "ActeurEnregistre",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "actuel",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "propose",
+						"type": "address"
+					}
+				],
+				"name": "AdministrationProposee",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "ancien",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "nouveau",
+						"type": "address"
+					}
+				],
+				"name": "AdministrationTransferee",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "patient",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "string",
+						"name": "titre",
+						"type": "string"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "auteur",
+						"type": "address"
+					}
+				],
+				"name": "DocumentAjoute",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "patient",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "acteur",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "date",
+						"type": "uint256"
+					}
+				],
+				"name": "DossierConsulte",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "patient",
+						"type": "address"
+					}
+				],
+				"name": "DossierCree",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "compte",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "bool",
+						"name": "statut",
+						"type": "bool"
+					}
+				],
+				"name": "VerificationModifiee",
+				"type": "event"
+			},
+			{
+				"inputs": [],
+				"name": "MAX_AUTORISATIONS",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "MAX_CONTENU",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "MAX_TITRE",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "accepterAdministration",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "professionnel",
+						"type": "address"
+					}
+				],
+				"name": "accorderAcces",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"name": "acteurs",
+				"outputs": [
+					{
+						"internalType": "string",
+						"name": "nom",
+						"type": "string"
+					},
+					{
+						"internalType": "enum MedSecure_Securise.Role",
+						"name": "role",
+						"type": "uint8"
+					},
+					{
+						"internalType": "bool",
+						"name": "estVerifie",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "administrateur",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "administrateurEnAttente",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "patient",
+						"type": "address"
+					},
+					{
+						"internalType": "string",
+						"name": "titre",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "contenu",
+						"type": "string"
+					}
+				],
+				"name": "ajouterDocument",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "string",
+						"name": "nomPatient",
+						"type": "string"
+					}
+				],
+				"name": "creerDossier",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "patient",
+						"type": "address"
+					}
+				],
+				"name": "dossierExiste",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "compte",
+						"type": "address"
+					},
+					{
+						"internalType": "string",
+						"name": "nom",
+						"type": "string"
+					},
+					{
+						"internalType": "enum MedSecure_Securise.Role",
+						"name": "role",
+						"type": "uint8"
+					}
+				],
+				"name": "enregistrerActeur",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "historiqueAcces",
+				"outputs": [
+					{
+						"components": [
+							{
+								"internalType": "address",
+								"name": "acteur",
+								"type": "address"
+							},
+							{
+								"internalType": "uint256",
+								"name": "dateAcces",
+								"type": "uint256"
+							}
+						],
+						"internalType": "struct MedSecure_Securise.AccesLog[]",
+						"name": "",
+						"type": "tuple[]"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "patient",
+						"type": "address"
+					}
+				],
+				"name": "lireDocuments",
+				"outputs": [
+					{
+						"components": [
+							{
+								"internalType": "string",
+								"name": "titre",
+								"type": "string"
+							},
+							{
+								"internalType": "string",
+								"name": "contenu",
+								"type": "string"
+							},
+							{
+								"internalType": "address",
+								"name": "auteur",
+								"type": "address"
+							},
+							{
+								"internalType": "uint256",
+								"name": "dateAjout",
+								"type": "uint256"
+							}
+						],
+						"internalType": "struct MedSecure_Securise.Document[]",
+						"name": "",
+						"type": "tuple[]"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "mesAutorisations",
+				"outputs": [
+					{
+						"internalType": "address[]",
+						"name": "",
+						"type": "address[]"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "compte",
+						"type": "address"
+					},
+					{
+						"internalType": "bool",
+						"name": "statut",
+						"type": "bool"
+					}
+				],
+				"name": "modifierVerification",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "professionnel",
+						"type": "address"
+					}
+				],
+				"name": "retirerAcces",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"name": "supprimerDocument",
+				"outputs": [],
+				"stateMutability": "pure",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"name": "supprimerDossier",
+				"outputs": [],
+				"stateMutability": "pure",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "nouveauAdmin",
+						"type": "address"
+					}
+				],
+				"name": "transfererAdministration",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"details": "Chaque correction est marquée \"FIX Fx\" (voir tableau de correspondance du rapport).      LIMITE ASSUMÉE : les données on-chain sont publiques. `contenu` ne doit contenir      qu'un CHIFFRÉ ou un CID IPFS d'un fichier chiffré hors-chaîne (jamais du clair).",
+			"kind": "dev",
+			"methods": {},
+			"title": "MedSecure — version sécurisée",
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {
+				"accorderAcces(address)": {
+					"notice": "FIX F9 : dossier requis, acteur vérifié, pas de doublon, liste bornée."
+				},
+				"ajouterDocument(address,string,string)": {
+					"notice": "FIX F3 : l'auteur doit être un acteur vérifié, de rôle « producteur de documents », ET autorisé par le patient. Le dossier doit exister."
+				},
+				"creerDossier(string)": {
+					"notice": "FIX F8 : un seul dossier par adresse, nom borné, pas d'écrasement."
+				},
+				"dossierExiste(address)": {
+					"notice": "Existence d'un dossier (information non sensible)."
+				},
+				"enregistrerActeur(address,string,uint8)": {
+					"notice": "FIX F1 : seul l'administrateur (après vérification hors-chaîne : ordre des médecins, etc.) enregistre un acteur. Un acteur ne peut jamais se déclarer lui-même."
+				},
+				"historiqueAcces()": {
+					"notice": "FIX F10 : seul le patient lit son historique d'accès."
+				},
+				"lireDocuments(address)": {
+					"notice": "FIX F2 + F10 : lecture réservée au patient ou à un acteur vérifié ET autorisé. La fonction n'est plus `view` : chaque lecture par un tiers est journalisée (patient consulte l'historique)."
+				},
+				"mesAutorisations()": {
+					"notice": "Liste des acteurs actuellement autorisés (visible du seul patient)."
+				},
+				"modifierVerification(address,bool)": {
+					"notice": "FIX F6 : réservé à l'administrateur + événement de traçabilité."
+				},
+				"retirerAcces(address)": {
+					"notice": "FIX F9 : retrait réel (swap & pop), état cohérent. Seul le patient (msg.sender) agit sur SON dossier."
+				},
+				"supprimerDocument(address,uint256)": {
+					"notice": "FIX F4 : les documents sont immuables (traçabilité médico-légale)."
+				},
+				"supprimerDossier(address)": {
+					"notice": "FIX F5 : aucune suppression de dossier possible (ni par un tiers, ni par l'admin)."
+				},
+				"transfererAdministration(address)": {
+					"notice": "FIX F7 : transfert en deux étapes (anti-erreur d'adresse) réservé à l'administrateur."
+				}
+			},
+			"notice": "Mêmes fonctionnalités métier que MedSecure_vulnerable.sol, failles corrigées.",
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"MedSecure_Securise.sol": "MedSecure_Securise"
+		},
+		"evmVersion": "shanghai",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"MedSecure_Securise.sol": {
+			"keccak256": "0x516a8d9136602e188067a7ff37f7787a9dbf8779c2a0e8552bbeaa787c43d56f",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://fa1e89a801dd606c0040ac34b4d3f0d0580e4681a0489ea4722ad1257d3cf412",
+				"dweb:/ipfs/Qma8QqjqmK8hha2RThESCKuEPNpQLScHmUisgYioghuWxH"
+			]
+		}
+	},
+	"version": 1
+}

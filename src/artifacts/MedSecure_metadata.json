@@ -1,0 +1,418 @@
+{
+	"compiler": {
+		"version": "0.8.20+commit.a1b79de6"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [],
+				"stateMutability": "nonpayable",
+				"type": "constructor"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "address",
+						"name": "patient",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "address",
+						"name": "professionnel",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "enum MedSecure.Role",
+						"name": "role",
+						"type": "uint8"
+					}
+				],
+				"name": "AccesAccorde",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "address",
+						"name": "patient",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "address",
+						"name": "professionnel",
+						"type": "address"
+					}
+				],
+				"name": "AccesRetire",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "address",
+						"name": "compte",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "string",
+						"name": "nom",
+						"type": "string"
+					},
+					{
+						"indexed": false,
+						"internalType": "enum MedSecure.Role",
+						"name": "role",
+						"type": "uint8"
+					}
+				],
+				"name": "ActeurEnregistre",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "address",
+						"name": "patient",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "string",
+						"name": "titre",
+						"type": "string"
+					},
+					{
+						"indexed": false,
+						"internalType": "address",
+						"name": "auteur",
+						"type": "address"
+					}
+				],
+				"name": "DocumentAjoute",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "address",
+						"name": "patient",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "string",
+						"name": "nom",
+						"type": "string"
+					}
+				],
+				"name": "DossierCree",
+				"type": "event"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "professionnel",
+						"type": "address"
+					}
+				],
+				"name": "accorderAcces",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"name": "acteurs",
+				"outputs": [
+					{
+						"internalType": "string",
+						"name": "nom",
+						"type": "string"
+					},
+					{
+						"internalType": "enum MedSecure.Role",
+						"name": "role",
+						"type": "uint8"
+					},
+					{
+						"internalType": "bool",
+						"name": "estVerifie",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "administrateur",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "patient",
+						"type": "address"
+					},
+					{
+						"internalType": "string",
+						"name": "titre",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "contenu",
+						"type": "string"
+					}
+				],
+				"name": "ajouterDocument",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "string",
+						"name": "nomPatient",
+						"type": "string"
+					}
+				],
+				"name": "creerDossier",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"name": "dossiers",
+				"outputs": [
+					{
+						"internalType": "string",
+						"name": "nomPatient",
+						"type": "string"
+					},
+					{
+						"internalType": "address",
+						"name": "proprietaire",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "compte",
+						"type": "address"
+					},
+					{
+						"internalType": "string",
+						"name": "nom",
+						"type": "string"
+					},
+					{
+						"internalType": "enum MedSecure.Role",
+						"name": "role",
+						"type": "uint8"
+					}
+				],
+				"name": "enregistrerActeur",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "patient",
+						"type": "address"
+					}
+				],
+				"name": "lireDocuments",
+				"outputs": [
+					{
+						"components": [
+							{
+								"internalType": "string",
+								"name": "titre",
+								"type": "string"
+							},
+							{
+								"internalType": "string",
+								"name": "contenu",
+								"type": "string"
+							},
+							{
+								"internalType": "address",
+								"name": "auteur",
+								"type": "address"
+							},
+							{
+								"internalType": "uint256",
+								"name": "dateAjout",
+								"type": "uint256"
+							}
+						],
+						"internalType": "struct MedSecure.Document[]",
+						"name": "",
+						"type": "tuple[]"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "compte",
+						"type": "address"
+					},
+					{
+						"internalType": "bool",
+						"name": "statut",
+						"type": "bool"
+					}
+				],
+				"name": "modifierVerification",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "professionnel",
+						"type": "address"
+					}
+				],
+				"name": "retirerAcces",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "patient",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "index",
+						"type": "uint256"
+					}
+				],
+				"name": "supprimerDocument",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "patient",
+						"type": "address"
+					}
+				],
+				"name": "supprimerDossier",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "nouveauAdmin",
+						"type": "address"
+					}
+				],
+				"name": "transfererAdministration",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"MedSecure_vulnerable.sol": "MedSecure"
+		},
+		"evmVersion": "shanghai",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"MedSecure_vulnerable.sol": {
+			"keccak256": "0xe58cada2c4374bf3fc883e5faa2b94508dd60c00cdfbc33bf42c067df34d846b",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://d48b0778775af9f05498366fb8c0fafab558e19618951a5652e8d3e5bbcf0ed5",
+				"dweb:/ipfs/QmZWkpPwcKSZ4M69CheUvcMskbRaWVzsBDGmFscT4RhGuH"
+			]
+		}
+	},
+	"version": 1
+}

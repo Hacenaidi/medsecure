@@ -1,0 +1,244 @@
+{
+	"compiler": {
+		"version": "0.8.20+commit.a1b79de6"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_cible",
+						"type": "address"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "constructor"
+			},
+			{
+				"inputs": [],
+				"name": "attaqueF1_sAutoProclamerHopital",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "attaqueF1_sAutoProclamerMedecin",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "victime",
+						"type": "address"
+					}
+				],
+				"name": "attaqueF2_volerDossier",
+				"outputs": [
+					{
+						"components": [
+							{
+								"internalType": "string",
+								"name": "titre",
+								"type": "string"
+							},
+							{
+								"internalType": "string",
+								"name": "contenu",
+								"type": "string"
+							},
+							{
+								"internalType": "address",
+								"name": "auteur",
+								"type": "address"
+							},
+							{
+								"internalType": "uint256",
+								"name": "dateAjout",
+								"type": "uint256"
+							}
+						],
+						"internalType": "struct IMedSecure.Document[]",
+						"name": "docs",
+						"type": "tuple[]"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "victime",
+						"type": "address"
+					},
+					{
+						"internalType": "string",
+						"name": "titre",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "contenu",
+						"type": "string"
+					}
+				],
+				"name": "attaqueF3_fauxDocument",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "victime",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "index",
+						"type": "uint256"
+					}
+				],
+				"name": "attaqueF4_supprimerDocument",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "victime",
+						"type": "address"
+					}
+				],
+				"name": "attaqueF5_supprimerDossier",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "compte",
+						"type": "address"
+					},
+					{
+						"internalType": "bool",
+						"name": "statut",
+						"type": "bool"
+					}
+				],
+				"name": "attaqueF6_modifierVerification",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "attaqueF7_prendreAdministration",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "string",
+						"name": "nom",
+						"type": "string"
+					}
+				],
+				"name": "attaqueF8_creerDossier",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "quelquun",
+						"type": "address"
+					}
+				],
+				"name": "attaqueF9_accorderAcces",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "cible",
+				"outputs": [
+					{
+						"internalType": "contract IMedSecure",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "string",
+						"name": "nom",
+						"type": "string"
+					}
+				],
+				"name": "preparerDossier",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"notice": "Contrat d'attaque — UN scénario par faille. Chaque fonction REVERT si l'attaque échoue (c'est ce que les tests Foundry observent : succès = faille exploitable).",
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"MedSecure_Attaquant.sol": "MedSecure_Attaquant"
+		},
+		"evmVersion": "shanghai",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"MedSecure_Attaquant.sol": {
+			"keccak256": "0xaf57f4d3b49f6574bde5b8d8a6e09f890f2dc3884d7a27370769637f0d04c442",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://ada9c594ec4b6bef2aa17709e86ef742667010d5baf4b1560f302b0f80c48246",
+				"dweb:/ipfs/QmWcZEm9Us6LNDEy2PMhqci1PiYaKPiR42XezFJxLmF97Q"
+			]
+		}
+	},
+	"version": 1
+}

@@ -1,0 +1,32 @@
+PASS  [Etape 2] F1       Auto-proclamation Médecin/Hôpital, auto-vérifié
+PASS  [Etape 2] F2       Lecture du dossier sans autorisation (contenu en clair)
+PASS  [Etape 2] F3       Faux document injecté dans le dossier de la victime
+PASS  [Etape 2] F4       Suppression silencieuse de document (trou, auteur effacé)
+PASS  [Etape 2] F5       Suppression du dossier + autorisation fantôme résiduelle
+PASS  [Etape 2] F6       Dé-vérification d'un médecin légitime / auto-vérification
+PASS  [Etape 2] F7       Prise de contrôle de l'administration
+PASS  [Etape 2] F8       Écrasement du dossier (aucun contrôle d'existence)
+PASS  [Etape 2] F9       Accès à adresse inconnue / zéro / doublon ; retrait laisse la liste
+PASS  [Etape 2] F10      Aucun événement émis lors d'une lecture (pas d'historique)
+PASS  [Etape 2] F11      Contenu médical lisible en clair dans le storage public
+PASS  [Etape 4] F1       Auto-proclamation bloquée
+PASS  [Etape 4] F2       Lecture sans autorisation bloquée (aussi pour un acteur vérifié non autorisé)
+PASS  [Etape 4] F3       Faux document bloqué (non-acteur, non autorisé, dossier inexistant)
+PASS  [Etape 4] F4       Suppression de document impossible pour tous
+PASS  [Etape 4] F5       Suppression de dossier impossible (même admin)
+PASS  [Etape 4] F6       Modification de vérification réservée à l'admin
+PASS  [Etape 4] F7       Prise d'administration bloquée
+PASS  [Etape 4] F8       Écrasement de dossier bloqué
+PASS  [Etape 4] F9       Accès à adresse non enregistrée / zéro / doublon / sans dossier bloqués
+PASS  [Etape 4] F10/F11  Lecture légitime journalisée ; contenu stocké = chiffré/CID
+PASS  [Legit] L1       Patient lit son dossier sans journal ; historique réservé au patient
+PASS  [Legit] L2       Pharmacie autorisée ajoute et lit
+PASS  [Legit] L3       Révocation effective (lecture ET écriture)
+PASS  [Legit] L4       Retrait swap-and-pop cohérent
+PASS  [Legit] L5       Acteur dé-vérifié bloqué puis rétabli
+PASS  [Legit] L6       Assureur lit (si autorisé) mais n'ajoute pas
+PASS  [Legit] L7       Transfert d'administration en deux étapes
+PASS  [Legit] L8       Validation : rôles et chaînes invalides rejetés
+PASS  [Legit] L9       Limite de 50 autorisations (anti-DoS)
+PASS  [Legit] FZ       Fuzz (200 appelants aléatoires) : lecture / écriture / enregistrement / suppression refusés
+31 passed, 0 failed, 31 total

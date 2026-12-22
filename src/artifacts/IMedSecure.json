@@ -1,0 +1,256 @@
+{
+	"deploy": {
+		"VM:-": {
+			"linkReferences": {},
+			"autoDeployLib": true
+		},
+		"main:1": {
+			"linkReferences": {},
+			"autoDeployLib": true
+		},
+		"sepolia:11155111": {
+			"linkReferences": {},
+			"autoDeployLib": true
+		},
+		"Custom": {
+			"linkReferences": {},
+			"autoDeployLib": true
+		}
+	},
+	"data": {
+		"bytecode": {
+			"functionDebugData": {},
+			"generatedSources": [],
+			"linkReferences": {},
+			"object": "",
+			"opcodes": "",
+			"sourceMap": ""
+		},
+		"deployedBytecode": {
+			"functionDebugData": {},
+			"generatedSources": [],
+			"immutableReferences": {},
+			"linkReferences": {},
+			"object": "",
+			"opcodes": "",
+			"sourceMap": ""
+		},
+		"gasEstimates": null,
+		"methodIdentifiers": {
+			"accorderAcces(address)": "78d60a22",
+			"administrateur()": "a0ce7b41",
+			"ajouterDocument(address,string,string)": "c9032cb4",
+			"creerDossier(string)": "5c2deb85",
+			"enregistrerActeur(address,string,uint8)": "e119ef7b",
+			"lireDocuments(address)": "469962ba",
+			"modifierVerification(address,bool)": "d616223c",
+			"retirerAcces(address)": "13c64997",
+			"supprimerDocument(address,uint256)": "a32d60ad",
+			"supprimerDossier(address)": "447ec7d6",
+			"transfererAdministration(address)": "71b267b5"
+		}
+	},
+	"abi": [
+		{
+			"inputs": [
+				{
+					"internalType": "address",
+					"name": "professionnel",
+					"type": "address"
+				}
+			],
+			"name": "accorderAcces",
+			"outputs": [],
+			"stateMutability": "nonpayable",
+			"type": "function"
+		},
+		{
+			"inputs": [],
+			"name": "administrateur",
+			"outputs": [
+				{
+					"internalType": "address",
+					"name": "",
+					"type": "address"
+				}
+			],
+			"stateMutability": "view",
+			"type": "function"
+		},
+		{
+			"inputs": [
+				{
+					"internalType": "address",
+					"name": "patient",
+					"type": "address"
+				},
+				{
+					"internalType": "string",
+					"name": "titre",
+					"type": "string"
+				},
+				{
+					"internalType": "string",
+					"name": "contenu",
+					"type": "string"
+				}
+			],
+			"name": "ajouterDocument",
+			"outputs": [],
+			"stateMutability": "nonpayable",
+			"type": "function"
+		},
+		{
+			"inputs": [
+				{
+					"internalType": "string",
+					"name": "nomPatient",
+					"type": "string"
+				}
+			],
+			"name": "creerDossier",
+			"outputs": [],
+			"stateMutability": "nonpayable",
+			"type": "function"
+		},
+		{
+			"inputs": [
+				{
+					"internalType": "address",
+					"name": "compte",
+					"type": "address"
+				},
+				{
+					"internalType": "string",
+					"name": "nom",
+					"type": "string"
+				},
+				{
+					"internalType": "enum IMedSecure.Role",
+					"name": "role",
+					"type": "uint8"
+				}
+			],
+			"name": "enregistrerActeur",
+			"outputs": [],
+			"stateMutability": "nonpayable",
+			"type": "function"
+		},
+		{
+			"inputs": [
+				{
+					"internalType": "address",
+					"name": "patient",
+					"type": "address"
+				}
+			],
+			"name": "lireDocuments",
+			"outputs": [
+				{
+					"components": [
+						{
+							"internalType": "string",
+							"name": "titre",
+							"type": "string"
+						},
+						{
+							"internalType": "string",
+							"name": "contenu",
+							"type": "string"
+						},
+						{
+							"internalType": "address",
+							"name": "auteur",
+							"type": "address"
+						},
+						{
+							"internalType": "uint256",
+							"name": "dateAjout",
+							"type": "uint256"
+						}
+					],
+					"internalType": "struct IMedSecure.Document[]",
+					"name": "",
+					"type": "tuple[]"
+				}
+			],
+			"stateMutability": "nonpayable",
+			"type": "function"
+		},
+		{
+			"inputs": [
+				{
+					"internalType": "address",
+					"name": "compte",
+					"type": "address"
+				},
+				{
+					"internalType": "bool",
+					"name": "statut",
+					"type": "bool"
+				}
+			],
+			"name": "modifierVerification",
+			"outputs": [],
+			"stateMutability": "nonpayable",
+			"type": "function"
+		},
+		{
+			"inputs": [
+				{
+					"internalType": "address",
+					"name": "professionnel",
+					"type": "address"
+				}
+			],
+			"name": "retirerAcces",
+			"outputs": [],
+			"stateMutability": "nonpayable",
+			"type": "function"
+		},
+		{
+			"inputs": [
+				{
+					"internalType": "address",
+					"name": "patient",
+					"type": "address"
+				},
+				{
+					"internalType": "uint256",
+					"name": "index",
+					"type": "uint256"
+				}
+			],
+			"name": "supprimerDocument",
+			"outputs": [],
+			"stateMutability": "nonpayable",
+			"type": "function"
+		},
+		{
+			"inputs": [
+				{
+					"internalType": "address",
+					"name": "patient",
+					"type": "address"
+				}
+			],
+			"name": "supprimerDossier",
+			"outputs": [],
+			"stateMutability": "nonpayable",
+			"type": "function"
+		},
+		{
+			"inputs": [
+				{
+					"internalType": "address",
+					"name": "nouveauAdmin",
+					"type": "address"
+				}
+			],
+			"name": "transfererAdministration",
+			"outputs": [],
+			"stateMutability": "nonpayable",
+			"type": "function"
+		}
+	]
+}
