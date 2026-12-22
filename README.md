@@ -27,13 +27,7 @@ Voir `docs/TESTS.md` pour le détail.
 ## Résumé des failles
 F1 enregistrement d'acteur libre · F2 lecture publique · F3 ajout non autorisé · F4 suppression de document · F5 suppression de dossier · F6 vérification modifiable · F7 prise d'administration · F8 écrasement de dossier · F9 autorisations incohérentes · F10 pas d'historique d'accès · F11 contenu en clair.
 
-## Historique Git recommandé
-```
-git init && git add . 
-git commit -m "chore: contrat vulnérable fourni + foundry.toml"
-git commit -m "audit: fiches de failles F1-F11"
-git commit -m "attack: contrat attaquant + tests Vulnerable.t.sol"
-git commit -m "fix: MedSecure_Securise.sol"
+
 git commit -m "test: Securise.t.sol (attaques bloquées, légitimes, fuzz)"
 git commit -m "docs: rapport, présentation, README"
 ```
